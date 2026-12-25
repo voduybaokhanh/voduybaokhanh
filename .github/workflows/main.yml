@@ -3,7 +3,7 @@ name: GitHub Activity Readme
 on:
   schedule:
     # Chạy mỗi 12 giờ (hoặc bất kỳ khoảng thời gian nào bạn muốn)
-    - cron: '0 */12 * * *'
+    - cron: "0 */12 * * *"
   workflow_dispatch:
 
 jobs:
@@ -16,8 +16,8 @@ jobs:
       - uses: JamesIves/github-activity-readme@v1
         with:
           # Đây là nơi bạn khai báo username của mình
-          USERNAME: voduybaokhanh 
-          
+          USERNAME: voduybaokhanh
+
           # Bạn có thể tùy chỉnh các tùy chọn sau (tùy chọn):
           COMMIT_MSG: "feat: Update Recent Activity" # Thông điệp commit
           MAX_DAYS: 365 # Chỉ hiển thị hoạt động trong vòng 365 ngày qua

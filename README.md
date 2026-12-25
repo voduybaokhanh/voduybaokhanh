@@ -4,7 +4,7 @@
 
 ### Full-Stack Developer & AI Automation Engineer · Ho Chi Minh City, Vietnam
 
-*Architecting Multi-Agent AI workflows, concurrency-safe backends, and self-hosted automation systems.*
+_Architecting Multi-Agent AI workflows, concurrency-safe backends, and self-hosted automation systems._
 
 [![Email](https://img.shields.io/badge/Email-khanhvo908%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:khanhvo908@gmail.com)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-vdbkhanh-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/vdbkhanh/)
@@ -17,13 +17,13 @@
 
 ## ⚡ Engineering Highlights
 
-| Focus Area | Production Experience |
-|---|---|
-| **Experience** | **4+ years** across Backend, Full-Stack Web/Mobile & Automation (`2022 – Present`) |
+| Focus Area                 | Production Experience                                                                      |
+| -------------------------- | ------------------------------------------------------------------------------------------ |
+| **Experience**             | **4+ years** across Backend, Full-Stack Web/Mobile & Automation (`2022 – Present`)         |
 | **Workflow Orchestration** | **29 active n8n workflows** (`45` total, `500+` logic nodes) running on self-hosted Docker |
-| **AI Concurrency & Cost** | **~60% LLM token reduction** via PostgreSQL Distributed Lock & JSONB debounce buffer |
-| **Data Reliability** | **0s service downtime** via atomic Blue/Green staging table swaps & SQL integrity checks |
-| **Omnichannel Systems** | **500+ daily chatbot messages** + idempotent multi-marketplace webhook routing |
+| **AI Concurrency & Cost**  | **~60% LLM token reduction** via PostgreSQL Distributed Lock & JSONB debounce buffer       |
+| **Data Reliability**       | **0s service downtime** via atomic Blue/Green staging table swaps & SQL integrity checks   |
+| **Omnichannel Systems**    | **500+ daily chatbot messages** + idempotent multi-marketplace webhook routing             |
 
 ---
 
@@ -80,15 +80,18 @@ flowchart LR
 ## 🛠️ Key Systems & Technical Patterns
 
 ### 1. Multi-Agent AI & Knowledge Retrieval
+
 - **3-Stage Conversational Sales Agent (`120` n8n nodes):** Decoupled customer journeys (`Needs Analysis → Real-Time DB Quoting → Checkout`) using Gemini Pro/Flash, LangChain, and Gemini Vision for image/spec parsing, with instant human-takeover detection and bot-echo filtering.
 - **Permission-Aware Hybrid RAG Assistant:** Knowledge platform combining 1024-dim vector similarity + unaccent full-text search (RRF) + `bge-reranker-v2-m3`, contextual query expansion, citation highlighting, and `DENY`-first RBAC/ACL folder inheritance on PostgreSQL `ltree`.
 
 ### 2. Concurrency Control & Event-Driven Pipelines
+
 - **PostgreSQL Distributed Lock & Debounce Buffer:** Coalesces rapid multi-message customer bursts into a JSONB buffer before invoking LLMs, eliminating race-condition replies and cutting token overhead by ~60%.
 - **Idempotent Omnichannel Order Router (`81` n8n nodes):** Webhook ingestion guarded by `INSERT ... ON CONFLICT DO NOTHING`, 6-hour self-healing webhook re-registration, nightly digest queues, and in-place card updates for urgent orders.
 - **OAuth2 Lifecycle & Real-Time Sync:** Automated marketplace rotating `refresh_token` management (with IP-whitelisted API calls) and `<2s` webhook-driven catalog/price synchronization.
 
 ### 3. Computer Vision, Browser WASM & Ops Tooling
+
 - **AI Product Banner Studio (`NestJS` + `Next.js 15`):** Automated `1024×1024` cover editor powered by worker-thread `RMBG-1.4` & `LaMa` ONNX inpainting, `Tesseract` WASM, Gemini Vision, and Excel-driven batch ZIP export.
 - **Barcode, OCR & Stocktaking Console:** DataMatrix/QR/OCR label scanning (`Express 5`, `ZXing/ZBar WASM`, `Caddy HTTPS`), thermal label printing, and serial-verified stocktaking (`Flask` + `PostgreSQL`) with atomic rollback.
 - **Client-Side Media & SEO Utilities:** 100% in-browser `ExifTool WASM` batch metadata processor (`TypeScript` + `Vite`), Gemini SEO title rewriter (`Next.js`), `Playwright`/`Cheerio` price monitor (`SQLite`), and `Streamlit` pricing matrix engine.
@@ -103,13 +106,13 @@ flowchart LR
 
 </div>
 
-| Domain | Technologies |
-|---|---|
-| **Languages** | TypeScript, JavaScript (ES6+), Python, Go, SQL (PL/pgSQL), PHP, Kotlin |
-| **Frameworks & UI** | Node.js, NestJS, Next.js, Express, Flask, Streamlit, React, React Native, Flutter, Vite |
-| **AI & Vision** | Google Gemini API (Pro / Flash / Vision), LangChain, Hybrid RAG (`RRF`, `bge-reranker-v2-m3`), ONNX (`RMBG-1.4`, `LaMa`), Tesseract/ZXing/ExifTool WASM |
-| **Automation & APIs** | n8n, Playwright, Cheerio, Zalo OA OpenAPI, Lark Suite / Feishu, E-Commerce & ERP REST APIs, Google Sheets & Apps Script |
-| **Data & DevOps** | PostgreSQL (`JSONB`, `ltree`, `pg_trgm`), MySQL, Redis, SQLite, Docker, Docker Compose, Ofelia Cron, OliveTin, Nginx, Caddy HTTPS, Cloudflare Tunnel, GitHub Actions |
+| Domain                | Technologies                                                                                                                                                         |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Languages**         | TypeScript, JavaScript (ES6+), Python, Go, SQL (PL/pgSQL), PHP, Kotlin                                                                                               |
+| **Frameworks & UI**   | Node.js, NestJS, Next.js, Express, Flask, Streamlit, React, React Native, Flutter, Vite                                                                              |
+| **AI & Vision**       | Google Gemini API (Pro / Flash / Vision), LangChain, Hybrid RAG (`RRF`, `bge-reranker-v2-m3`), ONNX (`RMBG-1.4`, `LaMa`), Tesseract/ZXing/ExifTool WASM              |
+| **Automation & APIs** | n8n, Playwright, Cheerio, Zalo OA OpenAPI, Lark Suite / Feishu, E-Commerce & ERP REST APIs, Google Sheets & Apps Script                                              |
+| **Data & DevOps**     | PostgreSQL (`JSONB`, `ltree`, `pg_trgm`), MySQL, Redis, SQLite, Docker, Docker Compose, Ofelia Cron, OliveTin, Nginx, Caddy HTTPS, Cloudflare Tunnel, GitHub Actions |
 
 ---
 
@@ -117,15 +120,15 @@ flowchart LR
 
 Each repo has a Mermaid flow diagram in its README. Interactive flow animations: **[khanhvo908.xyz](https://khanhvo908.xyz)**.
 
-| Repository | What it proves | Stack |
-|---|---|---|
-| [**order-payment-kafka**](https://github.com/voduybaokhanh/order-payment-kafka) | Event-driven orders over Kafka with a transactional outbox; React board shows PENDING → PAID live | Java 21 · Spring Boot 3 · Kafka · React · Docker Compose |
-| [**go-ledger-worker**](https://github.com/voduybaokhanh/go-ledger-worker) | Idempotent order API + async worker using the transactional outbox pattern | Go · PostgreSQL |
-| [**moviq-seats**](https://github.com/voduybaokhanh/moviq-seats) | Event sign-up with capacity, waitlist and auto-promotion on cancellation | TypeScript · JavaScript · CSS |
-| [**aws-terraform-deploy**](https://github.com/voduybaokhanh/aws-terraform-deploy) | Terraform + GitHub Actions deploy of one Go service to ECS Fargate + RDS + ALB (applied against an AWS emulator, not real AWS) | Terraform · AWS · Docker · Shell |
-| [**orderflow-api**](https://github.com/voduybaokhanh/orderflow-api) | Atomic stock decrement so concurrent orders cannot oversell; JWT roles | C# · ASP.NET Core 8 · EF Core · SQL Server · Angular 17 |
-| [**minipc-shop**](https://github.com/voduybaokhanh/minipc-shop) | Go modular monolith, idempotent orders, later split into microservices with load-test numbers | Go · PostgreSQL · Docker |
-| [**booking_concurrency**](https://github.com/voduybaokhanh/booking_concurrency) | Race-condition-free booking via DB transactions and locking | TypeScript · Node.js · MySQL · Docker |
+| Repository                                                                        | What it proves                                                                                                                 | Stack                                                    |
+| --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------- |
+| [**order-payment-kafka**](https://github.com/voduybaokhanh/order-payment-kafka)   | Event-driven orders over Kafka with a transactional outbox; React board shows PENDING → PAID live                              | Java 21 · Spring Boot 3 · Kafka · React · Docker Compose |
+| [**go-ledger-worker**](https://github.com/voduybaokhanh/go-ledger-worker)         | Idempotent order API + async worker using the transactional outbox pattern                                                     | Go · PostgreSQL                                          |
+| [**moviq-seats**](https://github.com/voduybaokhanh/moviq-seats)                   | Event sign-up with capacity, waitlist and auto-promotion on cancellation                                                       | TypeScript · JavaScript · CSS                            |
+| [**aws-terraform-deploy**](https://github.com/voduybaokhanh/aws-terraform-deploy) | Terraform + GitHub Actions deploy of one Go service to ECS Fargate + RDS + ALB (applied against an AWS emulator, not real AWS) | Terraform · AWS · Docker · Shell                         |
+| [**orderflow-api**](https://github.com/voduybaokhanh/orderflow-api)               | Atomic stock decrement so concurrent orders cannot oversell; JWT roles                                                         | C# · ASP.NET Core 8 · EF Core · SQL Server · Angular 17  |
+| [**minipc-shop**](https://github.com/voduybaokhanh/minipc-shop)                   | Go modular monolith, idempotent orders, later split into microservices with load-test numbers                                  | Go · PostgreSQL · Docker                                 |
+| [**booking_concurrency**](https://github.com/voduybaokhanh/booking_concurrency)   | Race-condition-free booking via DB transactions and locking                                                                    | TypeScript · Node.js · MySQL · Docker                    |
 
 ---|---|---|
 | [**booking_concurrency**](https://github.com/voduybaokhanh/booking_concurrency) | Concurrency-safe booking engine preventing race conditions & overbooking via DB transactions and locking | TypeScript · Node.js · MySQL · Docker |
