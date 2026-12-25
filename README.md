@@ -115,8 +115,19 @@ flowchart LR
 
 ## 📦 Featured Public Repositories
 
-| Repository | Focus | Stack |
+Each repo has a Mermaid flow diagram in its README. Interactive flow animations: **[khanhvo908.xyz](https://khanhvo908.xyz)**.
+
+| Repository | What it proves | Stack |
 |---|---|---|
+| [**order-payment-kafka**](https://github.com/voduybaokhanh/order-payment-kafka) | Event-driven orders over Kafka with a transactional outbox; React board shows PENDING → PAID live | Java 21 · Spring Boot 3 · Kafka · React · Docker Compose |
+| [**go-ledger-worker**](https://github.com/voduybaokhanh/go-ledger-worker) | Idempotent order API + async worker using the transactional outbox pattern | Go · PostgreSQL |
+| [**moviq-seats**](https://github.com/voduybaokhanh/moviq-seats) | Event sign-up with capacity, waitlist and auto-promotion on cancellation | TypeScript · JavaScript · CSS |
+| [**aws-terraform-deploy**](https://github.com/voduybaokhanh/aws-terraform-deploy) | One Go service shipped to ECS Fargate + RDS + ALB with Terraform and GitHub Actions | Terraform · AWS · Docker · Shell |
+| [**orderflow-api**](https://github.com/voduybaokhanh/orderflow-api) | Atomic stock decrement so concurrent orders cannot oversell; JWT roles | C# · ASP.NET Core 8 · EF Core · SQL Server · Angular 17 |
+| [**minipc-shop**](https://github.com/voduybaokhanh/minipc-shop) | Go modular monolith, idempotent orders, later split into microservices with load-test numbers | Go · PostgreSQL · Docker |
+| [**booking_concurrency**](https://github.com/voduybaokhanh/booking_concurrency) | Race-condition-free booking via DB transactions and locking | TypeScript · Node.js · MySQL · Docker |
+
+---|---|---|
 | [**booking_concurrency**](https://github.com/voduybaokhanh/booking_concurrency) | Concurrency-safe booking engine preventing race conditions & overbooking via DB transactions and locking | TypeScript · Node.js · MySQL · Docker |
 | [**unified-customer-platform**](https://github.com/voduybaokhanh/unified-customer-platform) | All-in-one customer platform integrating CRM, real-time Live Chat, and Help Desk Ticketing with JWT/RBAC | TypeScript · Node.js · MySQL · Docker |
 | [**go-job-queue**](https://github.com/voduybaokhanh/go-job-queue) | Concurrent background job queue and worker pool patterns | Go |
